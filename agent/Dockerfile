@@ -6,7 +6,7 @@ COPY main.go ./
 ARG PORTCULLIO_VERSION=unknown
 RUN CGO_ENABLED=0 go build -ldflags "-X main.version=${PORTCULLIO_VERSION}" -o /out/agent .
 
-FROM debian:stable-slim@sha256:eb593cf2c358cacef45ca0a424bbc7d30cfa3466265fc2662b9466a0ca6ba1c5
+FROM debian:stable-slim@sha256:a64d9dbf633e2a2503afac76be521dc25d9b5765150b30d31a3914d4ae969cab
 RUN apt-get update && apt-get install -y --no-install-recommends \
         ca-certificates \
         curl \
