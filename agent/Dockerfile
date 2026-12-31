@@ -1,4 +1,4 @@
-FROM golang:1@sha256:162be5298a40ed317005c8339c6de4d10d3eef336d66dc8e9259b03ab9d3a6d2 AS builder
+FROM golang:1@sha256:3e9fdd830830e9c6005d172aefd8a14aa1fd193c9975c6cb244b7810173f6d1a AS builder
 WORKDIR /src
 COPY go.mod ./
 COPY internal ./internal
@@ -6,7 +6,7 @@ COPY main.go ./
 ARG PORTCULLIO_VERSION=unknown
 RUN CGO_ENABLED=0 go build -ldflags "-X main.version=${PORTCULLIO_VERSION}" -o /out/agent .
 
-FROM debian:stable-slim@sha256:eb593cf2c358cacef45ca0a424bbc7d30cfa3466265fc2662b9466a0ca6ba1c5
+FROM debian:stable-slim@sha256:09afc6087a444deec19abd798c3329eb75ced50e45e37455e4fe638ef4bc84db
 RUN apt-get update && apt-get install -y --no-install-recommends \
         ca-certificates \
         curl \
